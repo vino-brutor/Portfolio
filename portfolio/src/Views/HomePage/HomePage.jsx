@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom"
 import ProjectCard from "../../Components/ProjectCard/ProjectCard"
 import ShutterText from "../../Components/common/ShutterText/ShutterText"
 import projectsData from "../../Utils/ProjectData"
-import meImage from "../../assets/me.png"
+import meImage from "../../assets/me.webp"
 import gitHubIconSkill from "../../assets/githubSkillsIcon-com.svg"
 import powerbiIcon from "../../assets/power-bi-icon.svg"
 import experiencesData from "../../Utils/ExperienceData"
@@ -209,8 +209,8 @@ const HomePage = ({ isEnglish }) => {
         <div className="hero-text">
           <p className="subtitle">
             {isEnglish
-              ? "Developer & Biomedical Informatics Student"
-              : "Desenvolvedor & Estudante de Informática Biomédica"}
+              ? "Developer & Biomedical Informatics Student @ UFCSPA"
+              : "Desenvolvedor & Estudante de Informática Biomédica @ UFCSPA"}
           </p>
 
           <h1 className="title">
@@ -349,9 +349,13 @@ const HomePage = ({ isEnglish }) => {
         <div className="footer-container"> 
           <div className="contact-content">
           <h2 className="massive-title">
-            <ShutterText text={isEnglish ? "CONTACT ME" : "ENTRE EM"} />
             <ShutterText
-              text={isEnglish ? "LETS'S WORK." : "CONTATO."}
+              text={isEnglish ? "LET’S WORK" : "ENTRE EM"}
+              isVisible={isContactVisible}
+            />
+            <ShutterText
+              text={isEnglish ? "TOGETHER." : "CONTATO."}
+              isVisible={isContactVisible}
               variant="accent"
             />
           </h2>

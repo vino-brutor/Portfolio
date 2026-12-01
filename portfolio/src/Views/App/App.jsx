@@ -4,8 +4,8 @@ import './App.css'; // Importando o arquivo de estilos
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import HomePage from '../HomePage/HomePage';
 import ProjectDetailPage from '../ProjectDetailPage/ProjectDetailPage';
-import linkedinIcon from '../../assets/iconLinkedin.png';
-import githubIcon from '../../assets/githubIcon.png';
+import linkedinIcon from '../../assets/iconLinkedin.webp';
+import githubIcon from '../../assets/githubIcon.webp';
 
 const App = () => {
 
@@ -13,15 +13,6 @@ const App = () => {
 
   const toogleLanguage = () => {
     setIsEnglish(!isEnglish)
-  }
-
-  const handleLegacySectionLink = (event) => {
-    const link = event.target.closest('a[href^="#"]');
-
-    if (!link) return;
-
-    event.preventDefault();
-    window.location.assign(`/#${link.getAttribute('href').slice(1)}`);
   }
 
   useEffect(() => {
@@ -40,14 +31,10 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className="portfolio-container">
-      <nav className="navbar" onClick={handleLegacySectionLink}>
-        <div className="logo">          
-            VB<span>PORTFOLIO</span>                    
-        </div>
-        
+      <nav className="navbar">
         <div className="nav-links">
           <Link to="/#projects">{isEnglish ? 'PROJECTS' : 'PROJETOS'}</Link>
-          <a href="#experience">{isEnglish ? 'EXPERIENCE' : 'EXPERIÊNCIA'}</a>
+          <Link to="/#experience">{isEnglish ? 'EXPERIENCE' : 'EXPERIÊNCIA'}</Link>
           <Link to="/#skills">{isEnglish ? 'SKILLS' : 'HABILIDADES'}</Link>
           <Link to="/#contact">{isEnglish ? 'CONTACT' : 'CONTATO'}</Link>
         </div>

@@ -21,6 +21,8 @@ const ProjectDetailPage = ({ isEnglish }) => {
     );
   }
 
+  const title = typeof project.title === 'string' ? project.title : project.title[lang];
+
   const renderWithBold = (text) => {
     if (!text) return null;
     // Separa o texto onde tem **
@@ -41,7 +43,7 @@ const ProjectDetailPage = ({ isEnglish }) => {
       </Link>
 
       <header className="detail-header">
-        <h1 className="detail-title">{project.title}</h1>
+        <h1 className="detail-title">{title}</h1>
         {project.subtitle && (          
           <p className="detail-subtitle">{project.subtitle[lang]}</p>
         )}
@@ -57,7 +59,7 @@ const ProjectDetailPage = ({ isEnglish }) => {
       
       <img
         src={project.coverImage}
-        alt={project.title}
+        alt={title}
         className="detail-main-image"
       />
 
@@ -89,13 +91,24 @@ const ProjectDetailPage = ({ isEnglish }) => {
               {/* Traduzindo os títulos fixos */}
               <h3>{isEnglish ? "Team" : "Equipe"}</h3>
               <ul>
-                {project.team.map((member, index) => (
-                  <li key={index}>
-                    <a href={member.link} target="_blank" rel="noreferrer">
-                      <strong>{member.name}</strong> - {member.role}
-                    </a>
-                  </li>
-                ))}
+                {project.team.map((member) => {
+                  const label = (
+                    <>
+                      <strong>{member.name}</strong>
+                      {member.role && ` - ${member.role}`}
+                    </>
+                  );
+
+                  return (
+                    <li key={member.name}>
+                      {member.link ? (
+                        <a href={member.link} target="_blank" rel="noreferrer">
+                          {label}
+                        </a>
+                      ) : label}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}
@@ -107,12 +120,15 @@ const ProjectDetailPage = ({ isEnglish }) => {
         <h3>{isEnglish ? "Gallery" : "Galeria"}</h3>
         <div className="gallery-grid">
           {project.media &&
-            project.media.map((item, index) => {              
+            project.media.map((item, index) => {
+              const src = typeof item.src === "string" ? item.src : item.src[lang];
+              if (!src) return null;
+
               if (item.type === "image") {
                 return (
                   <img
                     key={index}
-                    src={item.src}
+                    src={src}
                     // Lendo a tag alt de acessibilidade dinamicamente
                     alt={item.alt[lang]}
                     className="gallery-item"
@@ -128,7 +144,7 @@ const ProjectDetailPage = ({ isEnglish }) => {
                     preload="metadata"
                     aria-label={item.alt[lang]}
                   >
-                    <source src={item.src} type="video/mp4" />
+                    <source src={src} type="video/mp4" />
                     {isEnglish ? "Your browser does not support video playback." : "Seu navegador não suporta reprodução de vídeo."}
                   </video>
                 );
